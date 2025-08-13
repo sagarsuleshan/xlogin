@@ -26,6 +26,8 @@ export default function XLogin() {
     <div>
       {!isLoggedIn ? (
         <form onSubmit={handleSubmit}>
+          {message && message !== "Welcome, user!" && <p>{message}</p>}
+
           <div>
             <label htmlFor="username">Username:</label>
             <input
@@ -51,8 +53,6 @@ export default function XLogin() {
           </div>
 
           <button type="submit">Submit</button>
-
-          {message && message !== "Welcome, user!" && <p>{message}</p>}
         </form>
       ) : (
         <p>{message}</p>
